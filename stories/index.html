@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modelos de Story — Rogério Arapoanga</title>
+<link rel="stylesheet" href="./templates.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+<header class="bar">
+  <div class="bar-title">
+    <strong>Modelos de Story</strong>
+    <span>1080 × 1920 · clique num texto para editar · clique numa área de foto para trocar a imagem (ou arraste a imagem em cima)</span>
+  </div>
+  <div class="bar-tools">
+    <label class="chk"><input type="checkbox" id="chrome-toggle"> Interface do Instagram <em>(só mockup)</em></label>
+    <div class="seg" id="cols">
+      <button data-cols="4">4</button><button data-cols="2" class="on">2</button><button data-cols="1">1</button>
+    </div>
+    <button class="btn ghost" id="reset">Restaurar textos</button>
+  </div>
+</header>
+
+<main id="grid" class="grid cols-2">
+
+  <!-- ================= 1 · Pra fazer ================= -->
+  <section class="card">
+    <div class="card-head">
+      <h2>1 · Pra fazer <span>3 fotos</span></h2>
+      <div class="acts">
+        <button class="btn" data-export="full" data-target="s1">PNG completo</button>
+        <button class="btn ghost" data-export="frame" data-target="s1">PNG moldura</button>
+      </div>
+    </div>
+    <div class="stage">
+      <article class="story t1" id="s1">
+        <div class="ig">
+          <div class="ig-bars"><i class="on"></i><i></i><i></i></div>
+          <div class="ig-head">
+            <div class="ig-avatar" data-slot><span contenteditable data-edit="numero">7022</span></div>
+            <b class="ig-handle" contenteditable data-edit="handle">@Rogerio_arapoanga</b>
+            <span class="ig-time" contenteditable data-edit="hora">18 h</span>
+          </div>
+        </div>
+        <div class="photos">
+          <div class="slot" data-slot><span class="slot-label">FOTO 1</span></div>
+          <div class="slot" data-slot><span class="slot-label">FOTO 2</span></div>
+          <div class="slot" data-slot><span class="slot-label">FOTO 3</span></div>
+        </div>
+        <div class="lockup">
+          <div class="lockup-inner">
+            <span class="leaf"><svg width="98" height="98" viewBox="0 0 100 100" aria-hidden="true"><path fill="#24C25E" d="M93 7s-53-4-73 22C4 50 12 74 25 85c2-19 10-39 34-53C41 46 31 63 29 89c22 8 47-2 57-23C96 45 93 7 93 7Z"/></svg></span>
+            <div class="l-nome" contenteditable data-edit="t1-nome">ROGÉRIO</div>
+            <div class="l-arapoanga" contenteditable data-edit="t1-marca">ARAPOANGA</div>
+            <div class="l-tag">
+              <span class="a" contenteditable data-edit="t1-a">PRA</span><span class="b" contenteditable data-edit="t1-b">FAZER</span>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= 2 · Aqui no Arapoanga ================= -->
+  <section class="card">
+    <div class="card-head">
+      <h2>2 · Aqui no Arapoanga <span>vídeo + apoio</span></h2>
+      <div class="acts">
+        <button class="btn" data-export="full" data-target="s2">PNG completo</button>
+        <button class="btn ghost" data-export="frame" data-target="s2">PNG moldura</button>
+      </div>
+    </div>
+    <div class="stage">
+      <article class="story t2 light-chrome" id="s2">
+        <svg class="bg-svg" width="1080" height="1920" viewBox="0 0 1080 1920" preserveAspectRatio="none" aria-hidden="true">
+          <!-- no modo moldura o app aplica este recorte ao grupo, vazando a área do vídeo -->
+          <defs>
+            <clipPath id="buraco-t2" clipPathUnits="userSpaceOnUse">
+              <path clip-rule="evenodd" d="M0 0H1080V1920H0Z M102 300H978A26 26 0 0 1 1004 326V1572A26 26 0 0 1 978 1598H102A26 26 0 0 1 76 1572V326A26 26 0 0 1 102 300Z"/>
+            </clipPath>
+          </defs>
+          <g id="fundo-t2">
+            <rect width="1080" height="1920" fill="#ffffff"/>
+            <polygon points="638,0 1080,0 1080,262" fill="#1B2A4B"/>
+            <polygon points="0,58 694,58 0,414"   fill="#24C25E"/>
+            <polygon points="0,1666 0,1920 476,1920" fill="#E8722A"/>
+            <polygon points="248,1920 470,1702 700,1920" fill="#2439B8"/>
+            <rect x="828" y="1792" width="252" height="128" fill="#24C25E"/>
+          </g>
+        </svg>
+        <div class="ig">
+          <div class="ig-bars"><i></i><i class="on"></i><i></i></div>
+          <div class="ig-head">
+            <div class="ig-avatar" data-slot><span contenteditable data-edit="numero">7022</span></div>
+            <b class="ig-handle" contenteditable data-edit="handle">@Rogerio_arapoanga</b>
+            <span class="ig-time" contenteditable data-edit="hora">18 h</span>
+          </div>
+        </div>
+        <div class="frame" data-slot>
+          <div class="frame-hint">VÍDEO</div>
+          <div class="frame-title" contenteditable data-edit="t2-titulo">aqui no Arapoanga</div>
+          <div class="legenda" contenteditable data-edit="t2-legenda">Meu amigo <b>@perfil</b> tem meu carinho e meu apoio como candidato.</div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= 3 · Eu tô com ================= -->
+  <section class="card">
+    <div class="card-head">
+      <h2>3 · Eu tô com <span>vídeo com tremor</span></h2>
+      <div class="acts">
+        <button class="btn" data-export="full" data-target="s3">PNG completo</button>
+        <button class="btn ghost" data-export="frame" data-target="s3">PNG moldura</button>
+      </div>
+    </div>
+    <div class="stage">
+      <article class="story t3" id="s3">
+        <div class="ig">
+          <div class="ig-bars"><i class="on"></i><i></i><i></i></div>
+          <div class="ig-head">
+            <div class="ig-avatar" data-slot><span contenteditable data-edit="numero">7022</span></div>
+            <b class="ig-handle" contenteditable data-edit="handle">@Rogerio_arapoanga</b>
+            <span class="ig-time" contenteditable data-edit="hora2">21 h</span>
+          </div>
+        </div>
+        <div class="recorte" data-slot>
+          <svg class="anel" width="268" height="268" viewBox="0 0 268 268" aria-hidden="true"><circle cx="134" cy="134" r="119" fill="none" stroke="rgba(255,255,255,.88)" stroke-width="5" stroke-dasharray="15 13"/></svg>
+          <span>RECORTE PNG</span>
+        </div>
+        <div class="cnpj" contenteditable data-edit="cnpj">CNPJ 00.000.000/0001-00</div>
+        <div class="bloco">
+          <div class="eu-to-com" contenteditable data-edit="t3-frase">EU TÔ COM</div>
+          <div class="logo-box">
+            <span class="logo-mark"><svg width="34" height="34" viewBox="0 0 100 100" aria-hidden="true"><path fill="#3FD877" d="M93 7s-53-4-73 22C4 50 12 74 25 85c2-19 10-39 34-53C41 46 31 63 29 89c22 8 47-2 57-23C96 45 93 7 93 7Z"/></svg></span>
+            <span class="logo-txt"><span class="a" contenteditable data-edit="t3-nome">ROGÉRIO</span><br><span class="b" contenteditable data-edit="t3-marca">ARAPOANGA</span></span>
+          </div>
+        </div>
+        <div class="video-hint">VÍDEO COM TREMOR</div>
+        <div class="aura" contenteditable data-edit="t3-aura">Farmando aura</div>
+        <div class="local"><i></i><span contenteditable data-edit="t3-local">Arapoanga</span></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= 4 · Passei no Arapoanga ================= -->
+  <section class="card">
+    <div class="card-head">
+      <h2>4 · Passei no Arapoanga <span>vídeo</span></h2>
+      <div class="acts">
+        <button class="btn" data-export="full" data-target="s4">PNG completo</button>
+        <button class="btn ghost" data-export="frame" data-target="s4">PNG moldura</button>
+      </div>
+    </div>
+    <div class="stage">
+      <article class="story t4" id="s4">
+        <div class="ig">
+          <div class="ig-bars"><i></i><i></i><i class="on"></i></div>
+          <div class="ig-head">
+            <div class="ig-avatar" data-slot><span contenteditable data-edit="numero">7022</span></div>
+            <b class="ig-handle" contenteditable data-edit="handle">@Rogerio_arapoanga</b>
+            <span class="ig-time" contenteditable data-edit="hora2">21 h</span>
+          </div>
+        </div>
+        <div class="spark spark-g"><svg width="92" height="92" viewBox="0 0 100 100" aria-hidden="true"><path fill="#3FD877" d="M50 0c4 30 16 46 50 50-34 4-46 20-50 50-4-30-16-46-50-50 34-4 46-20 50-50Z"/></svg></div>
+        <div class="titulo" contenteditable data-edit="t4-titulo">PASSEI NO<br>ARAPOANGA</div>
+        <div class="spark spark-o"><svg width="78" height="78" viewBox="0 0 100 100" aria-hidden="true"><path fill="#E8722A" d="M50 0c4 30 16 46 50 50-34 4-46 20-50 50-4-30-16-46-50-50 34-4 46-20 50-50Z"/></svg></div>
+        <div class="sub" contenteditable data-edit="t4-sub">PRA TE MOSTRAR</div>
+        <div class="video-hint">VÍDEO</div>
+        <div class="frase" contenteditable data-edit="t4-frase">já fez pelo<br>Arapoanga</div>
+      </article>
+    </div>
+  </section>
+
+</main>
+
+<input type="file" id="picker" accept="image/*" hidden>
+<div id="toast" class="toast" hidden></div>
+
+<script src="./lib/html2canvas.min.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,258 @@
+/* ============================================================
+   Templates de Story — Rogério Arapoanga
+   Desenhados em tamanho nativo de story: 1080 x 1920 px.
+   O preview na tela usa transform: scale(); a exportação roda
+   em escala 1 e sai exatamente em 1080x1920.
+
+   Regra importante: só usar CSS que o html2canvas reproduz.
+   Formas diagonais, anéis tracejados e brilhos são SVG inline
+   (no HTML), não clip-path/filter — assim o PNG exportado fica
+   idêntico ao que aparece na tela.
+   ============================================================ */
+
+@import url('./assets/montserrat.css');
+
+:root {
+  --navy-900: #16233F;
+  --navy-800: #1B2A4B;
+  --navy-700: #27395F;
+  --navy-600: #2B3E68;
+  --green:    #24C25E;
+  --green-lt: #3FD877;
+  --orange:   #E8722A;
+  --blue:     #2439B8;
+  --blue-lt:  #3B52D9;
+  --ff: 'Montserrat', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --sombra-txt: 0 8px 30px rgba(0,0,0,.55), 0 2px 6px rgba(0,0,0,.35);
+}
+
+/* ---------- base do story ---------- */
+.story {
+  position: absolute;
+  top: 0; left: 0;
+  width: 1080px;
+  height: 1920px;
+  transform-origin: 0 0;
+  overflow: hidden;
+  font-family: var(--ff);
+  color: #fff;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+.story * { box-sizing: border-box; }
+.story [contenteditable] { outline: none; user-select: text; cursor: text; }
+.story [contenteditable]:focus { box-shadow: 0 0 0 3px rgba(63,216,119,.9); border-radius: 6px; }
+.bg-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+/* ---------- interface do Instagram (só mockup) ---------- */
+.ig { position: absolute; top: 0; left: 0; right: 0; z-index: 30; }
+.ig-bars { display: flex; gap: 8px; padding: 34px 30px 0; }
+.ig-bars i { flex: 1; height: 8px; border-radius: 99px; background: rgba(255,255,255,.38); }
+.ig-bars i.on { background: #fff; }
+.ig-head { display: flex; align-items: center; gap: 20px; padding: 26px 30px 0; }
+.ig-avatar {
+  width: 76px; height: 76px; border-radius: 50%;
+  background: var(--navy-700); border: 3px solid var(--green);
+  display: grid; place-items: center; flex: none; overflow: hidden;
+  background-size: cover; background-position: center;
+}
+.ig-avatar span { font-size: 26px; font-weight: 700; color: #fff; letter-spacing: .02em; }
+.ig-avatar.has-photo span { display: none; }
+.ig-handle { font-size: 34px; font-weight: 700; }
+.ig-time { font-size: 32px; font-weight: 600; opacity: .72; }
+
+/* variante para fundo claro (template 2) */
+.story.light-chrome .ig-bars i { background: rgba(150,158,180,.9); }
+.story.light-chrome .ig-bars i.on { background: var(--navy-900); }
+.story.light-chrome .ig-handle,
+.story.light-chrome .ig-time { color: var(--navy-900); }
+.story.light-chrome .ig-avatar { background: #E6EAF2; border-color: var(--green); }
+.story.light-chrome .ig-avatar span { color: var(--navy-900); }
+
+.story.no-chrome .ig { display: none; }
+
+/* ---------- slots de foto ---------- */
+.slot {
+  position: relative; overflow: hidden;
+  background: #22334F center/cover no-repeat;
+  display: grid; place-items: center;
+}
+.slot-label {
+  font-size: 34px; font-weight: 700; letter-spacing: .24em;
+  color: rgba(255,255,255,.30); pointer-events: none;
+}
+.slot.has-photo .slot-label { display: none; }
+
+/* ============================================================
+   TEMPLATE 1 — "Pra fazer" (3 fotos)
+   ============================================================ */
+.t1 { background: linear-gradient(165deg, var(--navy-600) 0%, var(--navy-800) 45%, var(--navy-900) 100%); }
+.t1 .photos {
+  position: absolute; inset: 200px 0 0 0;
+  display: grid; grid-template-rows: 1fr 1fr 1fr; gap: 10px;
+}
+.t1 .lockup {
+  position: absolute; left: 0; right: 0; top: 545px; z-index: 10;
+  text-align: center; text-shadow: var(--sombra-txt);
+}
+/* padding-left reserva o espaço da folha, para o conjunto ficar centralizado */
+.t1 .lockup-inner { display: inline-block; text-align: left; position: relative; padding-left: 86px; }
+.t1 .l-nome { margin-left: 10px; font-size: 54px; font-weight: 800; font-style: italic; letter-spacing: .05em; line-height: 1; }
+.t1 .l-arapoanga {
+  font-size: 122px; font-weight: 900; font-style: italic;
+  line-height: .96; color: var(--green); letter-spacing: -.015em;
+  margin-top: 2px;
+}
+.t1 .leaf {
+  position: absolute; left: 0; top: 56px;
+  width: 98px; height: 98px; display: block;
+}
+.t1 .leaf svg { width: 100%; height: 100%; display: block; }
+/* inline-block em vez de inline-flex: o html2canvas perde os filhos de inline-flex */
+.t1 .l-tag {
+  display: inline-block; white-space: nowrap;
+  background: var(--blue-lt); padding: 12px 26px 18px;
+  margin-top: 14px; margin-left: 4px; text-shadow: none;
+}
+.t1 .l-tag .a,
+.t1 .l-tag .b { display: inline-block; font-size: 58px; font-style: italic; }
+.t1 .l-tag .a { font-weight: 700; margin-right: 16px; }
+.t1 .l-tag .b { font-weight: 900; }
+
+/* ============================================================
+   TEMPLATE 2 — "Aqui no Arapoanga" (vídeo + legenda de apoio)
+   ============================================================ */
+.t2 { background: #fff; color: var(--navy-900); }
+.t2 .frame {
+  position: absolute; left: 76px; right: 76px; top: 300px; bottom: 322px;
+  background: var(--navy-800); border-radius: 26px; overflow: hidden;
+  display: flex; flex-direction: column; align-items: center;
+  background-size: cover; background-position: center;
+}
+.t2 .frame-hint {
+  margin-top: 32%; font-size: 32px; font-weight: 700;
+  letter-spacing: .26em; color: rgba(255,255,255,.30);
+}
+.t2 .frame.has-photo .frame-hint { visibility: hidden; }
+.t2 .frame-title {
+  margin-top: auto; padding: 0 54px; width: 100%;
+  font-size: 84px; font-weight: 900; line-height: 1.04; color: #fff;
+  text-align: center; text-shadow: var(--sombra-txt);
+}
+.t2 .legenda {
+  width: calc(100% - 108px); margin: 42px 0 46px;
+  background: #fff; border: 3px solid #D9DEE9; border-radius: 12px;
+  padding: 22px 26px; color: var(--navy-800);
+  font-size: 31px; font-weight: 600; line-height: 1.32;
+}
+.t2 .legenda b { color: var(--blue); font-weight: 800; }
+
+/* ============================================================
+   TEMPLATE 3 — "Eu tô com" (vídeo com tremor + recorte PNG)
+   ============================================================ */
+.t3 { background: linear-gradient(155deg, #35507F 0%, var(--navy-700) 26%, var(--navy-800) 60%, var(--navy-900) 100%); }
+.t3 .recorte {
+  position: absolute; top: 232px; right: 74px;
+  width: 268px; height: 268px; border-radius: 50%;
+  background: var(--orange) center/cover no-repeat;
+  display: grid; place-items: center; text-align: center;
+}
+.t3 .recorte .anel { position: absolute; inset: 0; width: 100%; height: 100%; }
+.t3 .recorte span {
+  font-size: 27px; font-weight: 800; letter-spacing: .12em;
+  line-height: 1.25; max-width: 172px; position: relative; z-index: 1;
+}
+.t3 .recorte.has-photo span, .t3 .recorte.has-photo .anel { display: none; }
+.t3 .cnpj {
+  position: absolute; left: 26px; top: 980px; transform-origin: 0 0;
+  transform: rotate(-90deg) translate(-100%, 0);
+  font-size: 22px; font-weight: 600; letter-spacing: .08em;
+  color: rgba(255,255,255,.34); white-space: nowrap;
+}
+.t3 .bloco { position: absolute; left: 78px; top: 700px; }
+.t3 .eu-to-com {
+  font-size: 78px; font-weight: 900; font-style: italic;
+  line-height: 1; letter-spacing: .01em; text-shadow: var(--sombra-txt);
+}
+.t3 .logo-box {
+  display: inline-block; white-space: nowrap;
+  background: var(--orange); padding: 16px 26px; margin-top: 22px;
+}
+.t3 .logo-mark {
+  position: relative; display: inline-block; vertical-align: middle;
+  width: 62px; height: 62px; border-radius: 50%; background: var(--navy-800);
+  margin-right: 20px;
+}
+.t3 .logo-mark svg { position: absolute; left: 14px; top: 14px; width: 34px; height: 34px; display: block; }
+.t3 .logo-txt { display: inline-block; vertical-align: middle; }
+.t3 .logo-txt .a,
+.t3 .logo-txt .b { display: inline-block; }
+.t3 .logo-txt .a { font-size: 27px; font-weight: 700; letter-spacing: .16em; line-height: 1.1; }
+.t3 .logo-txt .b { font-size: 56px; font-weight: 900; line-height: 1; letter-spacing: -.01em; }
+.t3 .video-hint {
+  position: absolute; left: 84px; top: 1016px;
+  font-size: 33px; font-weight: 700; letter-spacing: .24em;
+  color: rgba(255,255,255,.22);
+}
+.t3 .aura {
+  position: absolute; left: 120px; right: 120px; bottom: 264px;
+  background: var(--green-lt); border-radius: 14px; height: 96px;
+  display: grid; place-items: center;
+  font-size: 42px; font-weight: 800; color: var(--navy-900);
+}
+.t3 .local {
+  position: absolute; left: 50%; transform: translateX(-50%); bottom: 148px;
+  background: #fff; border-radius: 99px; padding: 16px 34px;
+  display: inline-block; white-space: nowrap;
+  font-size: 34px; font-weight: 700; color: var(--navy-900);
+}
+.t3 .local i {
+  display: inline-block; vertical-align: middle; margin-right: 14px;
+  width: 20px; height: 20px; border-radius: 50%; background: #E4405F;
+}
+.t3 .local span { display: inline-block; vertical-align: middle; }
+
+/* ============================================================
+   TEMPLATE 4 — "Passei no Arapoanga"
+   ============================================================ */
+.t4 { background: linear-gradient(160deg, #33497A 0%, var(--navy-700) 24%, var(--navy-800) 58%, var(--navy-900) 100%); }
+.t4 .titulo {
+  position: absolute; left: 92px; top: 250px;
+  background: var(--blue); padding: 14px 26px 20px;
+  font-size: 72px; font-weight: 900; line-height: 1.06;
+}
+.t4 .sub {
+  position: absolute; left: 128px; top: 458px;
+  background: var(--orange); border-radius: 12px; padding: 14px 30px;
+  font-size: 44px; font-weight: 800;
+}
+.t4 .spark { position: absolute; }
+.t4 .spark svg { width: 100%; height: 100%; display: block; }
+.t4 .spark-o { left: 44px; top: 436px; width: 78px; height: 78px; }
+.t4 .spark-g { right: 74px; top: 330px; width: 92px; height: 92px; }
+.t4 .video-hint {
+  position: absolute; left: 0; right: 0; top: 980px; text-align: center;
+  font-size: 33px; font-weight: 700; letter-spacing: .26em;
+  color: rgba(255,255,255,.22);
+}
+.t4 .frase {
+  position: absolute; left: 90px; right: 90px; top: 1230px;
+  text-align: center; font-size: 96px; font-weight: 900; font-style: italic;
+  line-height: 1.04; text-shadow: var(--sombra-txt);
+}
+
+/* ============================================================
+   MODO MOLDURA — PNG transparente para sobrepor no vídeo
+   ============================================================ */
+/* o fundo branco do t2 vem do SVG (que é vazado); o do elemento raiz sai */
+.export-frame.t1,
+.export-frame.t2,
+.export-frame.t3,
+.export-frame.t4 { background: transparent !important; }
+.export-frame .slot { background-color: transparent !important; }
+.export-frame.t1 .slot { background-image: none !important; }
+.export-frame .slot-label { display: none !important; }
+.export-frame.t2 .frame { background: transparent !important; }
+.export-frame.t2 .frame-hint { display: none !important; }
+.export-frame .video-hint { display: none !important; }
+.export-frame .ig { display: none !important; }
